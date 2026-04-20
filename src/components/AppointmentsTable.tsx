@@ -18,9 +18,7 @@ const AppointmentsTable = () => {
       </p>
     </div>
 
-    <button className="rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:scale-105">
-      Nueva cita
-    </button>
+
   </div>
 
   <div className="overflow-x-auto">

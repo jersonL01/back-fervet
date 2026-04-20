@@ -1,63 +1,56 @@
-type Usuario = {
-  id: number;
-  nombre: string;
-  correo: string;
-  rol: string;
-  estado: string;
-};
+import type { UsuarioType } from "../../page/User";
 
 type UsersTableProps = {
-  usuarios: Usuario[];
+  usuarios: UsuarioType[];
+  loading: boolean;
+  onChangeRole: (id: string, rolActual: "admin" | "user") => Promise<void>;
 };
 
-const UsersTable = ({ usuarios }: UsersTableProps) => {
-  return (
-    <div className="rounded-3xl border border-pink-100 bg-white p-6 shadow-sm">
-      <div className="mb-5">
-        <h3 className="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-lg font-bold text-transparent">
-          Lista de usuarios
-        </h3>
-        <p className="text-sm text-slate-500">
-          Personal autorizado para usar el panel administrativo.
-        </p>
+const UsersTable = ({ usuarios, loading, onChangeRole }: UsersTableProps) => {
+  if (loading) {
+    return (
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p className="text-sm text-slate-500">Cargando usuarios...</p>
       </div>
+    );
+  }
 
+  if (usuarios.length === 0) {
+    return (
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p className="text-sm text-slate-500">No hay usuarios registrados.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[650px] text-left">
-          <thead>
-            <tr className="border-b border-pink-100 text-sm text-slate-500">
-              <th className="pb-3 font-medium">Nombre</th>
-              <th className="pb-3 font-medium">Correo</th>
-              <th className="pb-3 font-medium">Rol</th>
-              <th className="pb-3 font-medium">Estado</th>
+        <table className="w-full min-w-[700px]">
+          <thead className="bg-slate-50">
+            <tr className="text-left text-sm text-slate-500">
+              <th className="px-6 py-4 font-medium">Nombre</th>
+              <th className="px-6 py-4 font-medium">Email</th>
+              <th className="px-6 py-4 font-medium">Rol</th>
+              <th className="px-6 py-4 font-medium">Acción</th>
             </tr>
           </thead>
 
-          <tbody className="text-sm">
+          <tbody>
             {usuarios.map((usuario) => (
-              <tr
-                key={usuario.id}
-                className="border-b border-pink-50 transition hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 last:border-0"
-              >
-                <td className="py-4 font-medium text-slate-900">
+              <tr key={usuario.id} className="border-t border-slate-100 text-sm">
+                <td className="px-6 py-4 font-medium text-slate-700">
                   {usuario.nombre}
                 </td>
-                <td className="py-4 text-slate-600">{usuario.correo}</td>
-                <td className="py-4">
-                  <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700">
-                    {usuario.rol}
-                  </span>
-                </td>
-                <td className="py-4">
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${
-                      usuario.estado === "Activo"
-                        ? "bg-pink-50 text-pink-600"
-                        : "bg-slate-100 text-slate-500"
-                    }`}
+                <td className="px-6 py-4 text-slate-600">{usuario.email}</td>
+                <td className="px-6 py-4 text-slate-600">{usuario.rol}</td>
+                <td className="px-6 py-4">
+                  <button
+                    onClick={() => onChangeRole(usuario.id, usuario.rol)}
+                    className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-medium text-white"
                   >
-                    {usuario.estado}
-                  </span>
+                    Cambiar a {usuario.rol === "admin" ? "user" : "admin"}
+                  </button>
                 </td>
               </tr>
             ))}

@@ -1,39 +1,57 @@
-import { Shield, UserCheck, UserCog, Users } from "lucide-react";
+import { Shield, UserCheck, Users } from "lucide-react";
+import type { UsuarioType } from "../../page/User";
 
-const stats = [
-  { title: "Usuarios registrados", value: "12", icon: Users },
-  { title: "Administradores", value: "2", icon: Shield },
-  { title: "Activos", value: "10", icon: UserCheck },
-  { title: "Roles asignados", value: "4", icon: UserCog },
-];
+type UsersStatsProps = {
+  usuarios: UsuarioType[];
+};
 
-const UsersStats = () => {
+const UsersStats = ({ usuarios }: UsersStatsProps) => {
+  const totalUsuarios = usuarios.length;
+  const totalAdmins = usuarios.filter((u) => u.rol === "admin").length;
+  const totalUsers = usuarios.filter((u) => u.rol === "user").length;
+
+  const stats = [
+    {
+      title: "Usuarios registrados",
+      value: totalUsuarios,
+      icon: Users,
+    },
+    {
+      title: "Administradores",
+      value: totalAdmins,
+      icon: Shield,
+    },
+    {
+      title: "Usuarios",
+      value: totalUsers,
+      icon: UserCheck,
+    },
+  ];
+
   return (
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 md:grid-cols-3">
       {stats.map((stat) => {
         const Icon = stat.icon;
+
         return (
           <div
             key={stat.title}
-            className="rounded-3xl border border-pink-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            className="rounded-3xl border border-pink-100 bg-white p-6 shadow-sm"
           >
-            <div className="mb-4 flex items-center justify-between">
-              <div className="rounded-2xl bg-gradient-to-br from-pink-100 to-purple-100 p-3">
-                <Icon className="h-6 w-6 text-purple-600" />
+            <div className="flex items-center justify-between">
+              <div className="rounded-2xl bg-pink-50 p-3">
+                <Icon className="h-5 w-5 text-fuchsia-500" />
               </div>
-              <span className="rounded-full bg-pink-50 px-2 py-1 text-xs font-medium text-pink-600">
-                +4.1%
-              </span>
             </div>
 
-            <p className="text-sm text-slate-500">{stat.title}</p>
-            <h3 className="mt-2 bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-3xl font-bold text-transparent">
+            <p className="mt-4 text-sm text-slate-500">{stat.title}</p>
+            <p className="mt-2 text-4xl font-bold text-fuchsia-500">
               {stat.value}
-            </h3>
+            </p>
           </div>
         );
       })}
-    </section>
+    </div>
   );
 };
 

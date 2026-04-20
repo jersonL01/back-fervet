@@ -1,4 +1,4 @@
-import { PawPrint } from "lucide-react";
+import { PawPrint, PlusCircle } from "lucide-react";
 
 const MascotasHeader = () => {
   return (
@@ -7,11 +7,16 @@ const MascotasHeader = () => {
         <div>
           <p className="text-sm text-slate-500">Gestión veterinaria</p>
           <h1 className="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-3xl font-bold text-transparent">
-            Adopción de Mascotas
+            CRUD de mascotas
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Administra el registro de mascotas.
+            Administra el registro de mascotas, agrega, edita y elimina pacientes.
           </p>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-3 text-white shadow-md">
+          <PlusCircle className="h-5 w-5" />
+          <span className="text-sm font-medium">Gestión completa</span>
         </div>
       </div>
 
