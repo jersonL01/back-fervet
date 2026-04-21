@@ -15,6 +15,8 @@ export type MascotaType = {
   edad: string;
   descripcion: string;
   foto_url: string;
+  cliente_id: number | null;
+  clientes?: { nombres: string; apellidos: string; rut: string; telefono?: string; email?: string; direccion?: string };
 };
 
 export type MascotaFormType = {
@@ -28,40 +30,63 @@ export type MascotaFormType = {
   descripcion: string;
   fotoFile: File | null;
   foto_url?: string;
+  cliente_id: number | null;
 };
 
 const BUCKET_NAME = "mascotas";
 
 const Mascota = () => {
   const [mascotas, setMascotas] = useState<MascotaType[]>([]);
+  const [clientes, setClientes] = useState<{id: number; nombres: string; apellidos: string}[]>([]);
   const [editingMascota, setEditingMascota] = useState<MascotaType | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchMascotas = async () => {
+  const fetchData = async () => {
     setLoading(true);
 
-    const { data, error } = await supabase
-      .from("mascotas")
-      .select("*")
-      .order("id", { ascending: false });
+    const [mascotasRes, clientesRes] = await Promise.all([
+      supabase
+        .from("mascotas")
+        .select("*, clientes(nombres, apellidos, rut, telefono, email, direccion)")
+        .order("id", { ascending: false }),
+      supabase
+        .from("clientes")
+        .select("id, nombres, apellidos")
+        .order("nombres", { ascending: true })
+    ]);
 
-    if (error) {
-      console.error("Error al cargar mascotas:", error);
-      await Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: error.message || "No se pudieron cargar las mascotas",
-      });
-      setLoading(false);
-      return;
+    if (mascotasRes.error) {
+      console.error("Error al cargar mascotas:", mascotasRes.error);
+      if (mascotasRes.error.code !== "42P01") {
+        await Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: mascotasRes.error.message || "No se pudieron cargar las mascotas",
+        });
+      }
+    } else {
+      setMascotas((mascotasRes.data as unknown as MascotaType[]) || []);
     }
 
-    setMascotas((data as MascotaType[]) || []);
+    if (!clientesRes.error) {
+      setClientes(clientesRes.data || []);
+    }
+
     setLoading(false);
   };
 
+  const fetchMascotas = async () => {
+    const { data, error } = await supabase
+      .from("mascotas")
+      .select("*, clientes(nombres, apellidos, rut, telefono, email, direccion)")
+      .order("id", { ascending: false });
+    if (!error) {
+      setMascotas((data as unknown as MascotaType[]) || []);
+    }
+  };
+
   useEffect(() => {
-    fetchMascotas();
+    fetchData();
   }, []);
 
   const uploadFoto = async (file: File) => {
@@ -105,6 +130,7 @@ const Mascota = () => {
           edad: mascota.edad,
           descripcion: mascota.descripcion,
           foto_url: fotoUrl,
+          cliente_id: mascota.cliente_id,
         },
       ]);
 
@@ -147,6 +173,7 @@ const Mascota = () => {
           edad: mascota.edad,
           descripcion: mascota.descripcion,
           foto_url: fotoUrl,
+          cliente_id: mascota.cliente_id,
         })
         .eq("id", mascota.id);
 
@@ -216,6 +243,7 @@ const Mascota = () => {
           onUpdate={actualizarMascota}
           editingMascota={editingMascota}
           onCancelEdit={() => setEditingMascota(null)}
+          clientes={clientes}
         />
 
         <MascotasTable

@@ -6,8 +6,8 @@ const MascotasHeader = () => {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm text-slate-500">Gestión veterinaria</p>
-          <h1 className="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-3xl font-bold text-transparent">
-            CRUD de mascotas
+          <h1 className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-3xl font-black text-transparent md:text-5xl">
+            Gestión de Mascotas
           </h1>
           <p className="mt-2 text-sm text-slate-500">
             Administra el registro de mascotas, agrega, edita y elimina pacientes.

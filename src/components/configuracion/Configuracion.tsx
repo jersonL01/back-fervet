@@ -1,7 +1,7 @@
-import ConfigHeader from "../components/configuracion/ConfigHeader";
-import AdminProfileCard from "../components/configuracion/AdminProfileCard";
-import UserAccessTable from "../components/configuracion/UserAccessTable";
-import SecurityCard from "../components/configuracion/SecurityCard";
+import ConfigHeader from "./ConfigHeader";
+import AdminProfileCard from "./AdminProfileCard";
+import UserAccessTable from "./UserAccessTable";
+import SecurityCard from "./SecurityCard";
 
 const Configuracion = () => {
   return (
